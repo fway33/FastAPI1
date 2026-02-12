@@ -1,0 +1,10 @@
+[project]
+name = "fastapi1"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard]>=0.129.0",
+    "pydantic>=2.12.5",
+    "uvicorn>=0.40.0",
+]
