@@ -50,15 +50,12 @@ def get_db():
 
 get_db()
 
-
-
-
 #Endpoint /
 @app.get("/")
 def root():
     return {"message": "Welcome to the world of FastAPI with SQL"}
 
-# GET Users
+# GET User
 @app.get("/users/{user_id}", response_model=UserResponse)
 def get_user(user_id: int, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.id == user_id).first()
@@ -67,7 +64,7 @@ def get_user(user_id: int, db: Session = Depends(get_db)):
     return user
 
 
-# 127.0.0.1:8000/users/2
+
 # Create a User
 @app.post("/users/", response_model=UserResponse)
 def create_user(user: UserCreate, db: Session = Depends(get_db)):
@@ -81,9 +78,6 @@ def create_user(user: UserCreate, db: Session = Depends(get_db)):
     db.refresh(new_user)
     return new_user
 
-
-
-# 127.0.0.1:8000
 # Update a User
 @app.put("/users/{user_id}", response_model=UserResponse)
 def update_user(user_id: int, user: UserCreate, db: Session = Depends(get_db)):
@@ -110,25 +104,8 @@ def delete_user(user_id: int, db: Session = Depends(get_db)):
 
     return {"message": "User successfully deleted"}
 
+# Get All Users
 @app.get("/users/", response_model=List[UserResponse])
 def get_all_users(db: Session = Depends(get_db)):
     return db.query(User).all()
 
-
-
-
-
-
-# # 127.0.0.1:8000/users/search?frank
-# # Get All Users
-# @app.get("/user/search/")
-# def search_by_name(name: Optional[str] = None):
-#     if not name:
-#         return {"message:", "Name parameter is required"}
-#
-#     for user in users.values():
-#         if user["name"] == name:
-#             return user
-#
-#     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="User not found")
-#
